@@ -95,6 +95,12 @@
             </div>
         </section>
     </main>
+    <div>
+        sudo apt update && sudo apt install -y wget gpg lsb-release
+wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt update && sudo apt install terraform
+        </div
     <footer class="py-2 text-center">
         <div class="container">
             <p class="mb-0">2026 Краєвиди Слобожанщини</p>
