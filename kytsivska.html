@@ -155,18 +155,18 @@ output "web_url" {
   value       = "http://localhost:${var.external_port}"
 }
 11111111111
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <title>Terraform</title>
-</head>
-<body>
-  <h1>${student}</h1>
-  <p>Група: ${group}</p>
-  <p>Сторінку розгорнуто за допомогою Terraform</p>
-</body>
-</html>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Terraform&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;${student}&lt;/h1&gt;
+    &lt;p&gt;Група: ${group}&lt;/p&gt;
+    &lt;p&gt;Сторінку розгорнуто за допомогою Terraform&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
 Додайте у variables.tf дві змінні без значень за замовчуванням:
 variable "student" {
   description = "Прізвище та ім’я студента"
