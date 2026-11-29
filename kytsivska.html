@@ -95,12 +95,139 @@
             </div>
         </section>
     </main>
-    <div>
-        sudo apt update && sudo apt install -y wget gpg lsb-release
-wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
-sudo apt update && sudo apt install terraform
-        </div
+    <pre>
+        winget install -e --id Hashicorp.Terraform
+1111111111
+        terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.2"
+    }
+  }
+}
+
+provider "docker" {}
+
+resource "docker_image" "nginx" {
+  name         = "nginx:alpine"
+  keep_locally = true
+}
+
+resource "docker_container" "web" {
+  name  = "tf-web"
+  image = docker_image.nginx.image_id
+
+  ports {
+    internal = 80
+    external = 8080
+  }
+}
+
+11111111111
+provider "docker" {
+  host = "npipe:////.//pipe//docker_engine"
+}
+11111111111
+variable "container_name" {
+  description = "Ім’я контейнера веб-сервера"
+  type        = string
+  default     = "tf-web"
+}
+
+variable "external_port" {
+  description = "Порт хоста для веб-сервера"
+  type        = number
+  default     = 8080
+}
+11111111111
+name  = var.container_name
+  ...
+    external = var.external_port
+Створіть файл outputs.tf:
+output "container_id" {
+  description = "Ідентифікатор контейнера"
+  value       = docker_container.web.id
+}
+
+output "web_url" {
+  description = "Адреса веб-сервера"
+  value       = "http://localhost:${var.external_port}"
+}
+11111111111
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Terraform</title>
+</head>
+<body>
+  <h1>${student}</h1>
+  <p>Група: ${group}</p>
+  <p>Сторінку розгорнуто за допомогою Terraform</p>
+</body>
+</html>
+Додайте у variables.tf дві змінні без значень за замовчуванням:
+variable "student" {
+  description = "Прізвище та ім’я студента"
+  type        = string
+}
+
+variable "group" {
+  description = "Назва академічної групи"
+  type        = string
+}
+1111111111
+student = "Петренко Іван"
+group   = "КІ-24-1"
+111111111
+resource "docker_network" "app" {
+  name = "tf-app-net"
+}
+
+resource "docker_volume" "redis_data" {
+  name = "tf-redis-data"
+}
+
+resource "docker_image" "redis" {
+  name         = "redis:7-alpine"
+  keep_locally = true
+}
+
+resource "docker_container" "cache" {
+  name  = "tf-cache"
+  image = docker_image.redis.image_id
+
+  networks_advanced {
+    name = docker_network.app.name
+  }
+
+  volumes {
+    volume_name    = docker_volume.redis_data.name
+    container_path = "/data"
+  }
+}
+111111111
+networks_advanced {
+    name = docker_network.app.name
+  }
+
+  upload {
+    file    = "/usr/share/nginx/html/index.html"
+    content = templatefile(
+      "${path.module}/index.html.tftpl",
+      { student = var.student, group = var.group }
+    )
+  }
+  1111111111
+  output "cache_ip" {
+  description = "IP-адреса контейнера Redis"
+  value = (
+    docker_container.cache.network_data[0].ip_address
+  )
+}
+1111111111111
+    </pre>
     <footer class="py-2 text-center">
         <div class="container">
             <p class="mb-0">2026 Краєвиди Слобожанщини</p>
